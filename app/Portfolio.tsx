@@ -21,7 +21,7 @@ import {
 const Art = dynamic(() => import("./FormArt"), { ssr: false });
 const mail = "vinciisaboss2008@gmail.com",
   git = "https://github.com/boss-vinci",
-  linkedin = "https://www.linkedin.com/in/vincent-michael";
+  linkedin = "https://www.linkedin.com/in/vincent-michael-3a71703b3/";
 const links = ["Home", "About", "Skills", "Services", "Projects", "Contact"];
 function Demo() {
   const [students, set] = useState(["Ada Cole", "David West"]);
