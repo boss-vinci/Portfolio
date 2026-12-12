@@ -37,7 +37,9 @@ const projects = [
     stack: "Next.js · TypeScript · Three.js",
     description:
       "The site you’re exploring, with a custom 3D sculpture and a private enquiry form.",
-    repo: process.env.NEXT_PUBLIC_PORTFOLIO_REPO,
+    repo:
+      process.env.NEXT_PUBLIC_PORTFOLIO_REPO ??
+      "https://github.com/boss-vinci/Portfolio",
   },
 ];
 function Demo() {
