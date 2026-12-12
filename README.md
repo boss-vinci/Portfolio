@@ -2,14 +2,14 @@
 
 Run with Node 24. In the extracted folder run `npm ci` then `npm run dev` and visit http://localhost:3000. Use `npm run build` and `npm start` for production.
 
-## Content
+## Owner dashboard
 
-Edit the projects array and contact constants in app/page.tsx. Add NEXT_PUBLIC_PORTFOLIO_REPO to the build environment to display the portfolio repository link. Replace public/Vincent-Michael.pdf to refresh the CV. The Three.js knot is drawn in app/FormArt.tsx.
+Open https://vincentmichael.dev/admin on the production domain. Sign in with the production ADMIN_PASSWORD from the Vercel project. Use a unique, randomly generated password of at least 32 characters. Rotate it in Vercel and redeploy to invalidate existing signed sessions. The cookie expires in one hour. Sign out after use.
 
-## Enquiries
+The Enquiries tab shows ten messages per page, newest first. Refresh to check for new messages. Click an email address to open a reply in your mail app. No email notification service is configured.
 
-In the Vercel dashboard open Storage, vincent-enquiries, then the enquiries folder. Each submission is a private JSON file. No notification emails are sent. The API requires BLOB_READ_WRITE_TOKEN supplied by a connected private Vercel Blob store. For local testing use a separate development store and .env.local. Never commit this token.
+Projects, Profile & skills, and Résumé share a draft. Publish changes applies all pending edits. Drafts are temporary and lost on reload. Use HTTPS project links and upload a PDF up to 4 MB. The original PDF remains in the repository and previous uploads are retained in private storage.
 
-## Releases
+## Storage and development
 
-The first deployment uses the Vercel project vincent-michael-portfolio. To automate future deployments connect the repository under Settings → Git in that project. Use the Next.js preset with the repository root as the project directory.
+Use a separate private Blob store for local testing. Put its BLOB_READ_WRITE_TOKEN and a test ADMIN_PASSWORD in .env.local and never commit those values. Use localhost for secure cookies. Enquiries are stored under enquiries/, published content in portfolio/content.json and PDF versions under portfolio/. The public site uses app/content.ts defaults until the first save. Updates to the server code deploy via main on GitHub.

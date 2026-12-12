@@ -590,3 +590,15 @@ html {
     right: -5%;
   }
 }
+.cards.works {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  grid-auto-flow: row;
+  overflow-wrap: anywhere;
+}
+.badge.booked i {
+  background: #ffcb79;
+  box-shadow: none;
+}
+.blockSection {
+  overflow-wrap: anywhere;
+}

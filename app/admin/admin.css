@@ -1,0 +1,162 @@
+.studio {
+  width: min(92%, 900px);
+  margin: auto;
+  padding: 25px 0 100px;
+  overflow-wrap: anywhere;
+}
+.studio h1 {
+  font-size: clamp(30px, 5vw, 50px);
+  letter-spacing: -0.055em;
+}
+.studio h3 {
+  font-size: 22px;
+  margin: 0;
+}
+.studio .bar,
+.studio .tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.studio .bar > :first-child {
+  margin-right: auto;
+}
+.studio .bar:first-child {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.studio .bar:first-child a:first-child,
+.signin a {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  color: white;
+  font-weight: 600;
+}
+.studio a,
+.studio [role="status"] {
+  color: #b6b7ff;
+}
+.studio [role="status"]:not(:empty) {
+  margin: 16px 0;
+}
+.studio button,
+.studio a,
+.studio time {
+  font-size: 14px;
+}
+.studio time {
+  color: #aab0c4;
+}
+.studio button {
+  min-height: 42px;
+}
+.studio button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.studio .tools {
+  margin: 32px 0 44px;
+  gap: 6px;
+  background: #141720;
+  padding: 6px;
+  border-radius: 16px;
+}
+.studio .tools button {
+  color: #babecd;
+  flex: 1;
+  justify-content: center;
+  border-radius: 11px;
+  white-space: nowrap;
+  padding: 0 12px;
+}
+.studio .tools button[aria-pressed="true"] {
+  background: #363661;
+  color: #fff;
+}
+.studio fieldset {
+  margin-top: 24px;
+  min-width: 0;
+}
+.studio article {
+  margin: 18px 0;
+  padding: clamp(18px, 4vw, 30px);
+}
+.studio article .bar {
+  padding: 0 0 10px;
+  border: 0;
+}
+.studio article a {
+  max-width: 100%;
+  word-break: break-all;
+}
+.studio article p {
+  white-space: pre-wrap;
+  color: #d2d6e2;
+  margin-bottom: 0;
+}
+.studio label {
+  display: block;
+  margin: 16px 0;
+}
+.studio input,
+.studio textarea {
+  background: #090b13;
+}
+.studio .check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: white;
+}
+.studio .check input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: #6366f1;
+}
+.studio.signin {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 30px 0;
+}
+.signin form {
+  width: min(100%, 450px);
+  padding: clamp(24px, 5vw, 44px);
+  background:
+    radial-gradient(ellipse at top right, #232347, transparent 66%), #10121b;
+  border: 1px solid #ffffff1c;
+  border-radius: 26px;
+}
+.signin .eyebrow {
+  margin-top: 26px;
+}
+.signin h1 {
+  font-size: clamp(32px, 6vw, 42px);
+}
+.studio .primary {
+  min-height: 48px;
+}
+@media (max-width: 600px) {
+  .studio .tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .studio .tools button {
+    padding: 0;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .studio .bar {
+    gap: 10px;
+  }
+  .studio .bar:first-child a:first-child {
+    font-size: 0;
+    gap: 0;
+  }
+  .studio .primary {
+    padding: 0 12px;
+  }
+}
