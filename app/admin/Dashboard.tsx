@@ -23,6 +23,7 @@ type Entry = {
 const tabs = ["Enquiries", "Projects", "Profile & skills", "Résumé"];
 const icons = [Inbox, Layers, UserRound, FileText];
 export default function Dashboard() {
+  const [visible, reveal] = useState(false);
   const [site, set] = useState<Content | null>(null),
     [version, stamp] = useState(""),
     [busy, wait] = useState(true),
@@ -34,6 +35,7 @@ export default function Dashboard() {
     [total, count] = useState(0),
     [offset, page] = useState(0);
   function reset() {
+    reveal(false);
     set(null);
     show([]);
     count(0);
@@ -162,16 +164,28 @@ export default function Dashboard() {
           <label>
             Password
             <input
-              type="password"
+              type={visible ? "text" : "password"}
+              autoCapitalize="none"
+              spellCheck={false}
               name="password"
               autoComplete="current-password"
               required
             />
           </label>
+          <label className="check" style={{ margin: 0 }}>
+            <input
+              type="checkbox"
+              checked={visible}
+              onChange={(e) => reveal(e.target.checked)}
+            />
+            Show password
+          </label>
           <button className="primary" disabled={busy}>
             {busy ? "Connecting…" : "Sign in"} <ArrowUpRight />
           </button>
-          <span role="status">{note}</span>
+          <span role="status" aria-live="polite">
+            {note}
+          </span>
         </form>
       </main>
     );

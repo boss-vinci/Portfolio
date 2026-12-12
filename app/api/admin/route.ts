@@ -80,8 +80,27 @@ export async function POST(req: NextRequest) {
     r.cookies.set(cookie, "", { ...options, maxAge: 0 });
     return r;
   }
-  if (!key || key.length < 24)
-    return reply({ error: "Owner access is not configured." }, 503);
+  if (!key)
+    return reply(
+      { error: "Set ADMIN_PASSWORD in Vercel Production and redeploy." },
+      503,
+    );
+  if (Array.from(key.trim()).length < 15)
+    return reply(
+      {
+        error:
+          "The saved admin password is too short. Set ADMIN_PASSWORD to at least 15 characters in Vercel Production and redeploy.",
+      },
+      503,
+    );
+  if (/[\r\n]/.test(key))
+    return reply(
+      {
+        error:
+          "The saved password contains a line break. Save it on one line in Vercel and redeploy.",
+      },
+      503,
+    );
   if (action === "login") {
     const { password } = (await req.json().catch(() => null)) || {};
     if (typeof password !== "string" || !equal(password, key))
