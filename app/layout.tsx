@@ -1,6 +1,6 @@
 import "./style.css";
 import "@fontsource-variable/inter";
-const home = "https://vincent-michael-portfolio.vercel.app/";
+const home = "https://vincentmichael.dev/";
 const profile = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
